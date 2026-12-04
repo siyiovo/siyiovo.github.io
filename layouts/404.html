@@ -1,8 +1,18 @@
 {{ define "title" }}{{ if eq .Language.Lang "zh-cn" }}页面未找到{{ else }}Page not found{{ end }} | {{ .Site.Title }}{{ end }}
 {{ define "main" }}
-<section class="not-found page-frame">
+{{ $isZh := eq .Language.Lang "zh-cn" }}
+{{ $aboutPage := .Site.GetPage "/about" }}
+{{ $projectsPage := .Site.GetPage "/projects" }}
+{{ $aboutURL := cond (ne $aboutPage nil) $aboutPage.RelPermalink (cond $isZh "/about/" "/en/about/") }}
+{{ $projectsURL := cond (ne $projectsPage nil) $projectsPage.RelPermalink (cond $isZh "/projects/" "/en/projects/") }}
+
+<section class="not-found">
   <h1>404</h1>
-  <p>{{ if eq .Language.Lang "zh-cn" }}这个页面暂时不存在。{{ else }}This page could not be found.{{ end }}</p>
-  <a class="button button--primary" href="{{ .Site.Home.RelPermalink }}">{{ if eq .Language.Lang "zh-cn" }}返回首页{{ else }}Return home{{ end }}</a>
+  <p>{{ if $isZh }}请求的页面不存在，请返回首页或切换至关于与项目模块。{{ else }}This page could not be found. Return home or jump to About or Projects.{{ end }}</p>
+  <div class="not-found__actions">
+    <a class="action-btn action-btn--primary" href="{{ .Site.Home.RelPermalink }}">{{ if $isZh }}返回首页{{ else }}Return Home{{ end }}</a>
+    <a class="action-btn action-btn--outline" href="{{ $aboutURL }}">{{ if $isZh }}关于{{ else }}About{{ end }}</a>
+    <a class="action-btn action-btn--outline" href="{{ $projectsURL }}">{{ if $isZh }}项目{{ else }}Projects{{ end }}</a>
+  </div>
 </section>
 {{ end }}

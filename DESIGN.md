@@ -1,146 +1,98 @@
 ---
 name: Jinhua Deng Robotics Portfolio
-description: A bilingual engineering portfolio for SLAM localization and motion control work.
+description: A Topographic Field Survey & Point-Cloud Atlas bilingual portfolio for SLAM localization, LiDAR perception, and motion control.
 colors:
-  ink: "#17202A"
-  ink-muted: "#52606D"
-  canvas: "#F5F7F9"
-  surface: "#FFFFFF"
-  line: "#D8E0E7"
-  cobalt: "#155EEF"
-  cobalt-soft: "#E8F0FF"
-  amber: "#C2410C"
+  light:
+    canvas: "#F2F4F0"
+    surface: "#FAFBF9"
+    band: "#E6ECE4"
+    plate: "#E9EFE7"
+    ink: "#141D19"
+    ink-muted: "#485850"
+    line: "rgba(20, 42, 33, 0.13)"
+    line-strong: "rgba(20, 42, 33, 0.24)"
+    accent: "#1B5E4A"
+    accent-hover: "#134637"
+    accent-soft: "#DBEAE3"
+    on-accent: "#FAFBF9"
+    signal: "#B8621B"
+    signal-soft: "#F5E6D8"
+    signal-ink: "#8A430B"
+  dark:
+    canvas: "#0F1412"
+    surface: "#161E1B"
+    band: "#1B2521"
+    plate: "#121A17"
+    ink: "#ECF1EE"
+    ink-muted: "#9AB0A5"
+    line: "rgba(214, 234, 224, 0.13)"
+    line-strong: "rgba(214, 234, 224, 0.24)"
+    accent: "#4CC39B"
+    accent-hover: "#70D6B3"
+    accent-soft: "#17342B"
+    on-accent: "#09130F"
+    signal: "#E5954E"
+    signal-soft: "rgba(229, 149, 78, 0.16)"
+    signal-ink: "#F2B47C"
 typography:
-  display:
-    fontFamily: "Archivo, Arial, sans-serif"
-    fontSize: "4rem"
-    fontWeight: 600
-    lineHeight: 0.96
-    letterSpacing: "0em"
-  body:
-    fontFamily: "IBM Plex Sans, Arial, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "0em"
-  label:
-    fontFamily: "IBM Plex Mono, monospace"
-    fontSize: "0.75rem"
-    fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "0em"
-rounded:
-  sm: "4px"
-  md: "8px"
-spacing:
-  sm: "8px"
-  md: "16px"
-  lg: "32px"
-components:
-  button-primary:
-    backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.sm}"
-    padding: "12px 18px"
-  project-card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: "24px"
+  display: '"Archivo", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif'
+  sans: '"Public Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace'
+  h1: "clamp(2.5rem, 4.8vw, 3.75rem) / 700 / 1.06 / -0.03em"
+  h2: "clamp(1.5rem, 2.8vw, 1.9rem) / 700 / 1.22 / -0.025em"
+  body: "1rem / 400 / 1.72 / 0em"
+  mono-tag: "0.72rem / 500 / 1.4 / 0em"
+layout:
+  frame: "1120px"
+  gutter: "32px (desktop) / 18px (mobile)"
+  measure: "65ch"
+radii:
+  surface: "14px"
+  card: "12px"
+  control: "8px"
+  chip: "6px"
 ---
 
 # Design System: Jinhua Deng Robotics Portfolio
 
 ## Overview
 
-**Creative North Star: "The Lab Notebook"**
+**Visual Direction: Topographic Field Survey Atlas**
 
-The portfolio should feel like a clear engineering notebook opened for review: measured, legible, and grounded in real artifacts. The page uses editorial spacing and restrained visual signals so project evidence stays more prominent than decoration.
+A distinctive, artifact-first bilingual robotics portfolio grounded in LiDAR mapping, cartographic survey sheets, and engineering plates. Instead of generic sky-blue floating pills or dark neon clichés, the site pairs mineral limestone and deep spruce green in light mode with forest-obsidian and calibrated LiDAR emerald in dark mode, accented sparingly with surveyor copper.
 
-The surface is light, calm, and structured around strong type, thin rules, compact labels, and real repository imagery. It keeps the technical character in the content and typography rather than dressing every block as a control panel.
+## Visual World & Surface Hierarchy
 
-**Key Characteristics:**
-- Chinese-first reading order with an explicit English route.
-- Strong display typography for identity, readable sans-serif body copy, and mono labels for repository metadata.
-- Light neutral canvas with cobalt and amber signals used sparingly.
-- Flat surfaces with small radii and structural borders.
-
-## Colors
-
-The palette uses a cool paper-like canvas, dark ink, cobalt action signals, and amber for provisional or attention states.
-
-### Primary
-- **Cobalt action** (`#155EEF`): primary links, selected language, and direct actions.
-- **Amber note** (`#C2410C`): example and unfinished states that need attention without looking like errors.
-
-### Neutral
-- **Ink** (`#17202A`): headings and primary text.
-- **Muted ink** (`#52606D`): supporting text and metadata.
-- **Canvas** (`#F5F7F9`): page background.
-- **Surface** (`#FFFFFF`): project media and content surfaces.
-- **Line** (`#D8E0E7`): dividers and quiet boundaries.
-
-**The Signal Rule.** Cobalt and amber identify action or status; they do not decorate large areas.
+- **Surveyor Palette:** Matte mineral stone (`#F2F4F0`) and elevated paper plates (`#FAFBF9`) in light mode; deep forest-obsidian (`#0F1412`) and matte slate plates (`#161E1B`) in dark mode. Deep spruce (`#1B5E4A` / `#4CC39B`) drives primary actions and active navigation; surveyor copper (`#B8621B` / `#E5954E`) marks registration crosshairs (`+`), geometric diagram highlights, and pending/copy feedback.
+- **Single Elevation Declaration:** Surfaces and plates are defined by crisp `1px solid var(--line-strong)` architectural borders rather than stacked drop shadows.
+- **Two-Module Top Header:** Full-width sticky surveyor bar with compact brand avatar on the left (`28px`), two centered segmented primary module buttons (`关于 / About` and `项目 / Projects`), and right-aligned language switcher (`中 / EN`), light/dark toggle, and GitHub link.
+- **Light & Dark Themes:** First-class dual themes initialized before first paint in `static/js/theme-init.js` and persisted via `localStorage`, synced with `<meta name="theme-color">` and `color-scheme`.
 
 ## Typography
 
-**Display Font:** Archivo (with Arial, sans-serif fallback)
-**Body Font:** IBM Plex Sans (with Arial, sans-serif fallback)
-**Label/Mono Font:** IBM Plex Mono (with monospace fallback)
+- **Display (`Archivo`):** Self-hosted variable neo-grotesque (`static/fonts/archivo-latin-variable.woff2`) paired with CJK sans-serif for authoritative headings.
+- **Body (`Public Sans`):** Self-hosted variable grotesque (`static/fonts/public-sans-latin.woff2` + `latin-ext`) for high-clarity bilingual prose.
+- **Technical Identifiers (`JetBrains Mono`):** Self-hosted variable monospace (`static/fonts/jetbrains-mono-latin.woff2` + `latin-ext`) reserved strictly for code identifiers, tags, and coordinate/diagram labels.
 
-**Character:** Archivo gives the name and section headings a compact technical voice. IBM Plex Sans keeps Chinese and English body copy readable, while IBM Plex Mono is reserved for project metadata and small technical labels.
+## Information Architecture
 
-### Hierarchy
-- **Display** (600, `4rem` desktop / `2.875rem` mobile, `0.96`): the name and the lead statement.
-- **Headline** (600, `clamp(2rem, 4vw, 3.5rem)`, `1.05`): major content sections.
-- **Title** (600, `1.25rem`, `1.2`): project and subsection titles.
-- **Body** (400, `1rem`, `1.6`): descriptions and project evidence, limited to approximately 70ch.
-- **Label** (500, `0.75rem`, `1.4`, normal case): routes, dates, statuses, and repository metadata.
+1. **Home (`/` & `/en/`):**
+   - Asymmetric topographic contour hero placing identity, focus statement, and primary `Projects` / `About` entry actions beside an untinted framed `PCL Registration Visualizer` point-cloud plate with corner registration ticks (`+`).
+   - Three-column visual plate grid highlighting verified open-source projects with domain-specific geometric SVG technical diagrams (`Linefit Ground Segmentation Notes`, `PCD to OctoMap`, `Gradient Cost Plugin`).
+   - Hairline-divided three-column Engineering Overview (`Technical Stack`, `Focus Areas`, `Open Source & Contact`) with one-click email copy and link to `/about/`.
+2. **About Module (`/about/` & `/en/about/`):**
+   - Compact `124px` portrait plate beside bio and engineering approach.
+   - Structured three-column capability matrix (`Technical Stack`, `Engineering Focus`, `Open Source & Principles`) grounded strictly in verified evidence from `PRODUCT.md`.
+   - Direct contact band (`2540488682@qq.com` + one-click copy button).
+3. **Projects Module (`/projects/` & `/en/projects/`):**
+   - Domain filter bar (`All public`, `Point Cloud & Perception`, `Mapping & Navigation`) synced to URL `?group=` query parameters.
+   - Full-width featured plate spotlight for `PCL Registration Visualizer`.
+   - Auto-balanced visual plate grid (`plate-grid--auto`) for open-source repositories with bespoke geometric diagrams.
+   - Quiet dashed-border `In Preparation` section for pending entries (`agx-retargeting`, `SLAM Localization Project`).
+4. **Project Detail Pages (`/projects/<slug>/` & `/en/projects/<slug>/`):**
+   - `780px` editorial column with `Back to Projects` link, real media or technical schematic plate, clean Markdown prose, and GitHub CTA.
 
-## Layout
+## Accessibility & Browser Craft
 
-The page uses a centered `min(1120px, calc(100% - 40px))` content frame. The first screen uses a two-column identity layout on wide screens and one column below 760px. Sections use a full-width band with an inner constrained frame; repeated project entries are separated by borders and spacing instead of stacked decorative cards.
-
-The layout follows an 8px spacing rhythm. Body copy stays within 65–75ch. Media uses fixed aspect-ratio containers so images cannot shift surrounding content while loading.
-
-## Elevation & Depth
-
-The system is flat by default. Depth comes from canvas-to-surface contrast, thin borders, and modest image framing. Shadows appear only on interactive hover or focus states and remain soft with a visible offset.
-
-## Shapes
-
-Use 4px for controls and 8px for project surfaces. Avoid pill-shaped containers except for compact status labels. Borders are 1px and low contrast. Focus uses a 3px cobalt outline with a 2px offset.
-
-## Components
-
-### Skills
-- **Structure:** Six evidence-oriented entries in a responsive grid: C++ / Python, ROS, PCL, State Estimation, Lie Theory, and Optimization.
-- **Icons:** Local Lucide SVGs provide a consistent technical cue; skill names and supporting text remain visible.
-- **State:** The section is informational and does not imply a proficiency score.
-
-### Buttons
-- **Shape:** 4px radius, minimum 44px height.
-- **Primary:** cobalt background, white text, 12px by 18px padding.
-- **Hover / Focus:** darken cobalt slightly; focus adds a visible outline without moving the element.
-- **Secondary:** transparent surface with ink text and a line border.
-
-### Project Entries
-- **Shape:** 8px radius, flat white surface, 1px line border.
-- **Media:** fixed 16:10 ratio, object-fit cover, descriptive alt text.
-- **Metadata:** mono labels for status, technology, and source.
-- **Action:** project title and explicit text link remain available without hover.
-
-### Language Switch
-- **Shape:** compact text control with 44px touch target.
-- **State:** active language uses cobalt text and a bottom rule.
-- **Behavior:** preserves the current page translation when available.
-
-## Do's and Don'ts
-
-- Do put project evidence close to the claim it supports.
-- Do keep status labels honest and visible.
-- Do use real repository imagery when available.
-- Do preserve visible focus and reduced-motion behavior.
-- Do not use gradients, emoji, fake metrics, or generic stock imagery.
-- Do not make every section a floating card.
-- Do not use monospace for all text; reserve it for technical metadata.
+- Semantic landmarks (`header`, `nav`, `main`, `article`, `footer`), skip-to-content link, zero eyebrow/kicker labels above headings, visible `:focus-visible` outline (`2px solid var(--accent)`, `3px` offset), `aria-live="polite"` copy confirmation, and full `prefers-reduced-motion: reduce` handling.
+- Explicit `width` and `height` on all raster images, `fetchpriority="high"` on above-the-fold media, and `<link rel="preload">` for `Archivo` and `Public Sans`.

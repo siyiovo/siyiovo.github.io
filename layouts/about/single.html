@@ -1,0 +1,128 @@
+{{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+{{ $isZh := eq .Language.Lang "zh-cn" }}
+{{ $projectsPage := .Site.GetPage "/projects" }}
+{{ $projectsURL := cond (ne $projectsPage nil) $projectsPage.RelPermalink (cond $isZh "/projects/" "/en/projects/") }}
+{{ $resume := cond $isZh "resume/jinhua-deng-zh.pdf" "resume/jinhua-deng-en.pdf" }}
+
+<section class="about-hero" aria-labelledby="about-page-title">
+  <div class="about-hero__grid">
+    <div class="about-hero__portrait">
+      <div class="portrait-plate">
+        <span class="tick tick--tl" aria-hidden="true"></span>
+        <span class="tick tick--br" aria-hidden="true"></span>
+        <img src="{{ "images/jinhua-deng.jpg" | relURL }}" alt="Jinhua Deng" width="120" height="120" fetchpriority="high">
+      </div>
+      <div class="portrait-meta">
+        <span translate="no">@siyiovo</span>
+        <span>{{ if $isZh }}SLAM / 运动控制{{ else }}SLAM / Control{{ end }}</span>
+      </div>
+    </div>
+
+    <div class="about-hero__copy">
+      <h1 id="about-page-title">{{ if $isZh }}关于 Jinhua Deng{{ else }}About Jinhua Deng{{ end }}</h1>
+      <p class="page-lead">
+        {{ if $isZh }}
+          我是 <strong>Jinhua Deng</strong>，专注 <strong>SLAM 定位</strong>、<strong>激光雷达点云处理</strong> 与 <strong>机器人运动控制</strong> 的软件工程师。
+        {{ else }}
+          I am <strong>Jinhua Deng</strong>, a robotics software engineer working on <strong>SLAM localization</strong>, <strong>LiDAR point-cloud processing</strong>, and <strong>motion control</strong>.
+        {{ end }}
+      </p>
+      <p class="about-body">
+        {{ if $isZh }}
+          我习惯把复杂的机器人问题拆解为可独立验证的工程模块：从点云配准迭代过程的可视化调试、激光雷达地面分割的几何推导，到 OctoMap 三维体素地图构建与基于地形梯度的 ROS 导航代价地图插件。相比泛泛的介绍，我希望通过公开仓库、清晰注释与可运行的工具直接呈现工程能力。
+        {{ else }}
+          I break robotics problems down into independently verifiable software modules—from visual debugging tools for iterative point-cloud registration and geometric analysis of LiDAR ground segmentation, to OctoMap 3D occupancy conversion and terrain-gradient ROS costmap layers. Rather than broad claims, this portfolio centers on public repositories, reproducible notes, and runnable tooling.
+        {{ end }}
+      </p>
+
+      <div class="about-hero__actions">
+        <a class="action-btn action-btn--primary" href="{{ $projectsURL }}">{{ if $isZh }}查看项目归档{{ else }}Browse Projects{{ end }}</a>
+        <a class="action-btn action-btn--outline" href="https://github.com/siyiovo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        {{ if fileExists (printf "static/%s" $resume) }}
+          <a class="action-btn action-btn--outline" href="{{ $resume | relURL }}" download>{{ if $isZh }}下载简历 PDF{{ else }}Download Résumé{{ end }}</a>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-block" aria-labelledby="capabilities-title">
+  <div class="section-bar">
+    <h2 id="capabilities-title">{{ if $isZh }}技术能力与关注领域{{ else }}Capabilities &amp; Focus{{ end }}</h2>
+  </div>
+
+  <div class="pillar-grid">
+    <div class="pillar-col">
+      <h3>{{ if $isZh }}核心技术栈{{ else }}Technical Stack{{ end }}</h3>
+      <ul>
+        <li><span translate="no">C++ / Python</span>{{ if $isZh }} 核心算法实现与工程脚本{{ else }} core algorithms and engineering scripts{{ end }}</li>
+        <li><span translate="no">ROS / costmap_2d</span>{{ if $isZh }} 导航栈插件与节点开发{{ else }} navigation plugins and node pipelines{{ end }}</li>
+        <li><span translate="no">PCL / Eigen</span>{{ if $isZh }} 点云配准（ICP）、滤波与可视化{{ else }} point-cloud registration (ICP) and visualization{{ end }}</li>
+        <li><span translate="no">OctoMap</span>{{ if $isZh }} 三维八叉树体素地图转换（.bt / .ot）{{ else }} 3D octree map representation (.bt / .ot){{ end }}</li>
+        <li><span translate="no">manif</span>{{ if $isZh }} 李群李代数与状态估计数学基础{{ else }} Lie groups and manifold state estimation{{ end }}</li>
+      </ul>
+    </div>
+
+    <div class="pillar-col">
+      <h3>{{ if $isZh }}研究与工程方向{{ else }}Engineering Focus{{ end }}</h3>
+      <ul>
+        <li>{{ if $isZh }}激光雷达 SLAM 前端配准与状态估计{{ else }}LiDAR SLAM front-end registration &amp; localization{{ end }}</li>
+        <li>{{ if $isZh }}三维点云地面分割与障碍物几何建模{{ else }}3D LiDAR ground segmentation &amp; geometric modeling{{ end }}</li>
+        <li>{{ if $isZh }}面向复杂地形的导航代价地图层设计{{ else }}Terrain-aware navigation costmap layer design{{ end }}</li>
+        <li>{{ if $isZh }}机器人运动控制与动作重定向（agx-retargeting）{{ else }}Motion control &amp; retargeting systems (agx-retargeting){{ end }}</li>
+        <li>{{ if $isZh }}算法可视化调试工具与工程可复现性{{ else }}Interactive algorithm visualization &amp; reproducibility{{ end }}</li>
+      </ul>
+    </div>
+
+    <div class="pillar-col">
+      <h3>{{ if $isZh }}开源与工程原则{{ else }}Open Source &amp; Principles{{ end }}</h3>
+      <ul>
+        <li>{{ if $isZh }}每个公开项目均直连代码仓库与实现说明{{ else }}Every published project links directly to source code{{ end }}</li>
+        <li>{{ if $isZh }}将问题定义、方法拆解与参数配置写清写透{{ else }}Clear framing of problem, method, and configuration{{ end }}</li>
+        <li>{{ if $isZh }}未公开或整理中的工作如实标注当前状态{{ else }}Honest status labels for work still in preparation{{ end }}</li>
+        <li>{{ if $isZh }}持续维护中英双语个人作品与技术记录{{ else }}Maintained natively in both Chinese and English{{ end }}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="about-block" aria-labelledby="contact-band-title">
+  <div class="contact-band">
+    <div class="contact-band__copy">
+      <h2 id="contact-band-title">{{ if $isZh }}联系交流{{ else }}Get in Touch{{ end }}</h2>
+      <p>
+        {{ if $isZh }}
+          如果你对我的 SLAM 定位、点云感知、运动控制项目感兴趣，或有相关研发岗位与合作机会，欢迎随时来信。
+        {{ else }}
+          If you are hiring for SLAM localization, perception, or motion-control roles—or want to discuss any repository—feel free to reach out directly.
+        {{ end }}
+      </p>
+    </div>
+
+    <div class="contact-band__actions">
+      <a class="action-btn action-btn--primary" href="mailto:2540488682@qq.com">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+        <span translate="no">2540488682@qq.com</span>
+      </a>
+      <button
+        class="action-btn action-btn--outline"
+        type="button"
+        data-copy-email="2540488682@qq.com"
+        data-default="{{ if $isZh }}复制邮箱{{ else }}Copy email{{ end }}"
+        data-copied="{{ if $isZh }}已复制邮箱{{ else }}Email copied{{ end }}"
+      >
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span data-copy-label>{{ if $isZh }}复制邮箱{{ else }}Copy email{{ end }}</span>
+      </button>
+      <span class="sr-only" data-copy-status aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+{{ end }}

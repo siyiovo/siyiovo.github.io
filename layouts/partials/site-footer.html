@@ -1,13 +1,21 @@
-<footer class="site-footer" id="contact">
-  <div class="page-frame site-footer__inner">
-    <div>
-      <h2>{{ if eq .Language.Lang "zh-cn" }}交流机器人项目{{ else }}Discuss a robotics project{{ end }}</h2>
-      <a class="email-link" href="mailto:2540488682@qq.com">2540488682@qq.com</a>
+{{ $isZh := eq .Language.Lang "zh-cn" }}
+{{ $aboutPage := .Site.GetPage "/about" }}
+{{ $projectsPage := .Site.GetPage "/projects" }}
+{{ $aboutURL := cond (ne $aboutPage nil) $aboutPage.RelPermalink (cond $isZh "/about/" "/en/about/") }}
+{{ $projectsURL := cond (ne $projectsPage nil) $projectsPage.RelPermalink (cond $isZh "/projects/" "/en/projects/") }}
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__meta">
+      <span>© {{ now.Year }} <span translate="no">Jinhua Deng</span></span>
+      <span class="site-footer__credit">{{ if $isZh }}点云配准示例图源自 siyiovo/pcl_registration_visualizer{{ else }}Point-cloud figure from siyiovo/pcl_registration_visualizer{{ end }}</span>
     </div>
-    <div class="footer-links">
-      <a href="https://github.com/siyiovo" target="_blank" rel="noreferrer">GitHub</a>
-      <span>{{ if eq .Language.Lang "zh-cn" }}项目图片来源：siyiovo/pcl_registration_visualizer{{ else }}Project image: siyiovo/pcl_registration_visualizer{{ end }}</span>
-      <span>© {{ now.Year }} Jinhua Deng</span>
+    <div class="site-footer__links">
+      <a href="{{ $aboutURL }}">{{ if $isZh }}关于{{ else }}About{{ end }}</a>
+      <a href="{{ $projectsURL }}">{{ if $isZh }}项目{{ else }}Projects{{ end }}</a>
+      <a href="https://github.com/siyiovo" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:2540488682@qq.com">{{ if $isZh }}邮件{{ else }}Email{{ end }}</a>
+      <a href="#top">{{ if $isZh }}顶部{{ else }}Top{{ end }}</a>
     </div>
   </div>
 </footer>

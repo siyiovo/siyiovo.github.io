@@ -1,15 +1,51 @@
 {{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
 {{ define "main" }}
-<article class="project-detail page-frame">
-  <a class="back-link" href="{{ .Site.Home.RelPermalink }}#work">{{ if eq .Language.Lang "zh-cn" }}返回作品{{ else }}Back to work{{ end }}</a>
+{{ $isZh := eq .Language.Lang "zh-cn" }}
+{{ $projectsPage := .Site.GetPage "/projects" }}
+{{ $projectsURL := cond (ne $projectsPage nil) $projectsPage.RelPermalink (cond $isZh "/projects/" "/en/projects/") }}
+
+<article class="project-detail">
+  <a class="back-link" href="{{ $projectsURL }}">
+    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    <span>{{ if $isZh }}返回项目列表{{ else }}Back to Projects{{ end }}</span>
+  </a>
+
   <header class="project-detail__header">
-    <p class="project-entry__meta"><span>{{ .Params.category }}</span>{{ if .Params.placeholder }}<span class="status-note">{{ if eq .Language.Lang "zh-cn" }}内容待补充{{ else }}Details pending{{ end }}</span>{{ end }}</p>
     <h1>{{ .Title }}</h1>
     <p class="project-detail__intro">{{ .Description }}</p>
-    {{ with .Params.tags }}<ul class="tag-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    <ul class="mono-tags" aria-label="{{ if $isZh }}项目分类与技术{{ else }}Project category and technologies{{ end }}">
+      <li class="mono-tags__cat">{{ .Params.category }}</li>
+      {{ if .Params.placeholder }}
+        <li class="mono-tags__status">{{ if $isZh }}待补充{{ else }}Pending{{ end }}</li>
+      {{ end }}
+      {{ range .Params.tags }}<li translate="no">{{ . }}</li>{{ end }}
+    </ul>
   </header>
-  {{ if .Params.image }}<figure class="project-detail__image"><img src="{{ .Params.image | relURL }}" alt="{{ .Params.imageAlt }}" width="960" height="600"></figure>{{ end }}
-  <div class="project-detail__content">{{ .Content }}</div>
-  {{ with .Params.source }}<a class="button button--primary project-detail__source" href="{{ . }}" target="_blank" rel="noreferrer">{{ if eq $.Language.Lang "zh-cn" }}打开 GitHub 仓库{{ else }}Open GitHub repository{{ end }}</a>{{ end }}
+
+  {{ if or .Params.image (not .Params.placeholder) }}
+    <figure class="project-detail__figure">
+      <div class="project-detail__plate">
+        {{ partial "project-visual.html" . }}
+      </div>
+      {{ with .Params.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+  {{ end }}
+
+  <div class="project-detail__prose">
+    {{ .Content }}
+  </div>
+
+  {{ with .Params.source }}
+    <div class="project-detail__actions">
+      <a class="action-btn action-btn--primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.23c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.42.36.79 1.06.79 2.14v3.27c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"></path>
+        </svg>
+        <span>{{ if $isZh }}打开 GitHub 仓库{{ else }}Open GitHub repository{{ end }}</span>
+      </a>
+    </div>
+  {{ end }}
 </article>
 {{ end }}

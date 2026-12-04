@@ -1,0 +1,127 @@
+{{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+{{ $isZh := eq .Language.Lang "zh-cn" }}
+{{ $allProjects := .RegularPages.ByWeight }}
+{{ $publicProjects := where $allProjects "Params.placeholder" "!=" true }}
+{{ $pendingProjects := where $allProjects "Params.placeholder" true }}
+{{ $featured := where $publicProjects "Params.image" "ne" nil }}
+{{ $gridProjects := where $publicProjects "Params.image" "eq" nil }}
+
+<section class="projects-header" aria-labelledby="projects-page-title">
+  <div class="projects-header__top">
+    <div>
+      <h1 id="projects-page-title">{{ if $isZh }}项目与开源{{ else }}Projects &amp; Open Source{{ end }}</h1>
+      <p class="page-lead">
+        {{ if $isZh }}
+          涵盖点云配准、激光雷达地面分割、OctoMap 三维体素转换与 ROS 导航代价地图插件；每项公开工作均提供说明页与源码仓库。
+        {{ else }}
+          Engineering work across point-cloud registration, LiDAR ground segmentation, OctoMap 3D conversion, and ROS costmap layers—each paired with notes and public code.
+        {{ end }}
+      </p>
+    </div>
+    <a class="action-btn action-btn--outline" href="https://github.com/siyiovo?tab=repositories" target="_blank" rel="noopener noreferrer">
+      {{ if $isZh }}全部 GitHub 仓库{{ else }}All GitHub repos{{ end }}
+    </a>
+  </div>
+
+  <div class="filter-bar" role="group" aria-label="{{ if $isZh }}按领域筛选项目{{ else }}Filter projects by domain{{ end }}">
+    <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
+      {{ if $isZh }}全部公开项目{{ else }}All public{{ end }}
+    </button>
+    <button class="filter-btn" type="button" data-filter="perception" aria-pressed="false">
+      {{ if $isZh }}点云与感知{{ else }}Point Cloud &amp; Perception{{ end }}
+    </button>
+    <button class="filter-btn" type="button" data-filter="navigation" aria-pressed="false">
+      {{ if $isZh }}地图与导航{{ else }}Mapping &amp; Navigation{{ end }}
+    </button>
+  </div>
+</section>
+
+{{ range $featured }}
+  {{ $group := "perception" }}
+  <section class="spotlight-section" data-project-item data-group="{{ $group }}">
+    <article class="spotlight-plate">
+      <a class="spotlight-plate__media" href="{{ .RelPermalink }}" aria-label="{{ if $isZh }}查看{{ else }}Inspect{{ end }} {{ .Title }}">
+        <span class="tick tick--tl" aria-hidden="true"></span>
+        <span class="tick tick--tr" aria-hidden="true"></span>
+        <span class="tick tick--bl" aria-hidden="true"></span>
+        <span class="tick tick--br" aria-hidden="true"></span>
+        {{ partial "project-visual.html" . }}
+      </a>
+      <div class="spotlight-plate__copy">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p class="plate-card__desc">{{ .Description }}</p>
+        <ul class="mono-tags" aria-label="{{ if $isZh }}项目分类与技术栈{{ else }}Category and tech stack{{ end }}">
+          <li class="mono-tags__cat">{{ .Params.category }}</li>
+          {{ range .Params.tags }}<li translate="no">{{ . }}</li>{{ end }}
+        </ul>
+        <div class="spotlight-plate__actions">
+          <a class="action-btn action-btn--primary" href="{{ .RelPermalink }}">{{ if $isZh }}阅读项目说明{{ else }}Read project notes{{ end }}</a>
+          {{ with .Params.source }}
+            <a class="action-btn action-btn--outline" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.23c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.42.36.79 1.06.79 2.14v3.27c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"></path>
+              </svg>
+              <span>{{ if $isZh }}源码仓库{{ else }}Source Code{{ end }}</span>
+            </a>
+          {{ end }}
+        </div>
+      </div>
+    </article>
+  </section>
+{{ end }}
+
+<section class="projects-grid-section" aria-labelledby="repo-grid-title">
+  <div class="section-bar">
+    <h2 id="repo-grid-title">{{ if $isZh }}开源工具与实现记录{{ else }}Open-Source Repositories{{ end }}</h2>
+  </div>
+
+  <ul class="plate-grid plate-grid--auto" data-project-grid>
+    {{ range $gridProjects }}
+      {{ $group := "navigation" }}
+      {{ if eq .Params.translationKey "linefit-ground-segmentation" }}
+        {{ $group = "perception" }}
+      {{ end }}
+      <li class="plate-card" data-project-item data-group="{{ $group }}">
+        <a class="plate-card__media" href="{{ .RelPermalink }}" aria-label="{{ if $isZh }}查看{{ else }}Inspect{{ end }} {{ .Title }}">
+          {{ partial "project-visual.html" . }}
+        </a>
+        <div class="plate-card__body">
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="plate-card__desc">{{ .Description }}</p>
+          <ul class="mono-tags" aria-label="{{ if $isZh }}项目分类与技术标签{{ else }}Category and technologies{{ end }}">
+            <li class="mono-tags__cat">{{ .Params.category }}</li>
+            {{ range .Params.tags }}<li translate="no">{{ . }}</li>{{ end }}
+          </ul>
+          <div class="plate-card__links">
+            <a class="inline-link" href="{{ .RelPermalink }}">{{ if $isZh }}阅读说明{{ else }}Project notes{{ end }}</a>
+            {{ with .Params.source }}
+              <a class="inline-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            {{ end }}
+          </div>
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+
+{{ if gt (len $pendingProjects) 0 }}
+  <section class="drafts-section" aria-labelledby="drafts-title">
+    <div class="section-bar">
+      <h2 id="drafts-title">{{ if $isZh }}整理中的项目{{ else }}In Preparation{{ end }}</h2>
+    </div>
+    <ul class="draft-grid">
+      {{ range $pendingProjects }}
+        <li class="draft-card">
+          <div class="draft-card__head">
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <span class="status-chip">{{ if $isZh }}待补充{{ else }}Pending{{ end }}</span>
+          </div>
+          <p>{{ .Description }}</p>
+          <a class="inline-link" href="{{ .RelPermalink }}">{{ if $isZh }}查看占位说明{{ else }}View placeholder note{{ end }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}
+{{ end }}

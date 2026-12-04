@@ -20,7 +20,7 @@ hugo --gc --minify --baseURL "https://siyiovo.github.io/"
 
 ## Content updates
 
-- Edit Chinese pages under `content/zh-cn/`.
+- Edit Chinese pages under `content/zh-cn/` (including `about/index.md`, `projects/_index.md`, and `projects/<slug>/index.md`).
 - Edit the matching English pages under `content/en/`.
 - Add project media under `static/images/` and reference it with `/images/<file>`.
 - Add `static/resume/jinhua-deng-zh.pdf` and `static/resume/jinhua-deng-en.pdf` when the résumés are ready. The links appear automatically when the files exist.
@@ -29,7 +29,7 @@ hugo --gc --minify --baseURL "https://siyiovo.github.io/"
 
 The registration visualizer image is sourced from `siyiovo/pcl_registration_visualizer` at `static/images/pcl-registration-visualization.png`. Its repository credit appears in the footer. The GitHub avatar at `static/images/jinhua-deng.jpg` is sourced from `https://github.com/siyiovo.png`.
 
-Interface icons are self-hosted from Lucide (ISC license). The GitHub mark is from Simple Icons (CC0-1.0); their license files are in `static/icons/`.
+Typography uses self-hosted Archivo (`static/fonts/archivo-latin-variable.woff2`), Public Sans (`static/fonts/public-sans-latin.woff2`), and JetBrains Mono (`static/fonts/jetbrains-mono-latin.woff2`), with license files in `static/fonts/`. Interface icons and project technical schematics are authored inline SVGs.
 
 ## Publishing
 

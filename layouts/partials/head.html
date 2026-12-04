@@ -1,10 +1,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F7F9">
-<meta name="page-type" content="software">
-<meta name="site-kind" content="software">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F4F0">
 <link rel="icon" type="image/jpeg" href="{{ "images/jinhua-deng.jpg" | relURL }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ range .AllTranslations }}
@@ -16,4 +14,8 @@
 <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="{{ "images/jinhua-deng.jpg" | absURL }}">
+<link rel="preload" href="{{ "fonts/archivo-latin-variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/public-sans-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<script src="{{ "js/theme-init.js" | relURL }}"></script>
 <link rel="stylesheet" href="{{ "css/portfolio.css" | relURL }}">
+<script src="{{ "js/site.js" | relURL }}" defer></script>

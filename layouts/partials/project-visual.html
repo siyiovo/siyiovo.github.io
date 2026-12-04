@@ -1,0 +1,102 @@
+{{ $key := .Params.translationKey }}
+{{ if .Params.image }}
+  <img
+    src="{{ .Params.image | relURL }}"
+    alt="{{ .Params.imageAlt }}"
+    width="720"
+    height="450"
+    {{ if eq .Params.translationKey "pcl-registration-visualizer" }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}
+  >
+{{ else if eq $key "linefit-ground-segmentation" }}
+  <svg class="plate-diagram" viewBox="0 0 480 270" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-opacity="0.14" stroke-width="1">
+      <path d="M36 44H444M36 92H444M36 140H444M36 188H444M36 232H444"></path>
+      <path d="M84 32V238M156 32V238M228 32V238M300 32V238M372 32V238"></path>
+    </g>
+    <path d="M44 224L444 224M44 224L44 36" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.25"></path>
+    <path d="M52 206L156 198L272 178L364 166L432 161" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    <g fill="var(--accent)">
+      <circle cx="72" cy="204" r="3.2"></circle>
+      <circle cx="104" cy="201" r="3.2"></circle>
+      <circle cx="136" cy="200" r="3.2"></circle>
+      <circle cx="176" cy="194" r="3.2"></circle>
+      <circle cx="212" cy="189" r="3.2"></circle>
+      <circle cx="248" cy="182" r="3.2"></circle>
+      <circle cx="296" cy="175" r="3.2"></circle>
+      <circle cx="336" cy="169" r="3.2"></circle>
+      <circle cx="388" cy="164" r="3.2"></circle>
+      <circle cx="420" cy="162" r="3.2"></circle>
+    </g>
+    <g fill="var(--signal)">
+      <circle cx="192" cy="138" r="3.6"></circle>
+      <circle cx="199" cy="118" r="3.6"></circle>
+      <circle cx="206" cy="102" r="3.6"></circle>
+      <circle cx="214" cy="126" r="3.6"></circle>
+      <circle cx="318" cy="114" r="3.6"></circle>
+      <circle cx="326" cy="96" r="3.6"></circle>
+      <circle cx="332" cy="82" r="3.6"></circle>
+      <circle cx="340" cy="106" r="3.6"></circle>
+      <circle cx="394" cy="122" r="3.6"></circle>
+    </g>
+    <line x1="199" y1="122" x2="199" y2="190" stroke="var(--signal)" stroke-width="1.2" stroke-dasharray="4 4"></line>
+    <line x1="326" y1="100" x2="326" y2="170" stroke="var(--signal)" stroke-width="1.2" stroke-dasharray="4 4"></line>
+    <text x="54" y="54" fill="currentColor" fill-opacity="0.58" font-family="var(--font-mono)" font-size="11">Z (m)</text>
+    <text x="398" y="214" fill="currentColor" fill-opacity="0.58" font-family="var(--font-mono)" font-size="11">R (m)</text>
+    <text x="54" y="252" fill="var(--accent)" font-family="var(--font-mono)" font-size="11">GROUND FIT</text>
+    <text x="164" y="252" fill="var(--signal)" font-family="var(--font-mono)" font-size="11">NON-GROUND CLUSTER</text>
+  </svg>
+{{ else if eq $key "pcd2octomap" }}
+  <svg class="plate-diagram" viewBox="0 0 480 270" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-opacity="0.12" stroke-width="1">
+      <path d="M240 24L402 108L240 192L78 108Z"></path>
+      <path d="M78 108V186L240 250L402 186V108"></path>
+      <path d="M240 192V250"></path>
+    </g>
+    <g stroke="var(--accent)" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M240 44L332 92L240 140L148 92Z" fill="var(--accent)" fill-opacity="0.1"></path>
+      <path d="M148 92V162L240 210V140Z" fill="var(--accent)" fill-opacity="0.06"></path>
+      <path d="M332 92V162L240 210V140Z" fill="var(--accent)" fill-opacity="0.16"></path>
+      <path d="M194 68L286 116M286 68L194 116" stroke-opacity="0.55"></path>
+      <path d="M194 116V186M286 116V186" stroke-opacity="0.45"></path>
+      <path d="M148 127L240 175L332 127" stroke-opacity="0.5"></path>
+    </g>
+    <g stroke="var(--signal)" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M240 92L286 116L240 140L194 116Z" fill="var(--signal)" fill-opacity="0.22"></path>
+      <path d="M194 116V151L240 175V140Z" fill="var(--signal)" fill-opacity="0.14"></path>
+      <path d="M286 116V151L240 175V140Z" fill="var(--signal)" fill-opacity="0.3"></path>
+    </g>
+    <text x="34" y="46" fill="currentColor" fill-opacity="0.58" font-family="var(--font-mono)" font-size="11">PCD -> .BT / .OT</text>
+    <text x="34" y="246" fill="var(--accent)" font-family="var(--font-mono)" font-size="11">OCTREE VOXEL = 0.05m</text>
+    <text x="336" y="246" fill="var(--signal)" font-family="var(--font-mono)" font-size="11">OCCUPIED CELL</text>
+  </svg>
+{{ else if eq $key "gradient-cost-plugin" }}
+  <svg class="plate-diagram" viewBox="0 0 480 270" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-opacity="0.12" stroke-width="1">
+      <path d="M40 40H440M40 80H440M40 120H440M40 160H440M40 200H440M40 232H440"></path>
+      <path d="M80 32V236M140 32V236M200 32V236M260 32V236M320 32V236M380 32V236"></path>
+    </g>
+    <g stroke="var(--accent)" stroke-width="1.5" fill="none">
+      <path d="M46 218C124 196 178 148 242 126C312 102 368 88 436 52" stroke-opacity="0.45"></path>
+      <path d="M58 232C146 210 204 166 268 146C332 126 382 114 438 82" stroke-opacity="0.72"></path>
+      <path d="M108 236C188 216 242 184 302 168C354 154 398 144 438 118"></path>
+      <ellipse cx="332" cy="116" rx="64" ry="34" stroke="var(--signal)" stroke-opacity="0.42"></ellipse>
+      <ellipse cx="332" cy="116" rx="34" ry="18" stroke="var(--signal)" stroke-width="1.8" fill="var(--signal)" fill-opacity="0.14"></ellipse>
+    </g>
+    <g stroke="var(--signal)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M210 156L242 142M234 139L242 142L239 150"></path>
+      <path d="M276 134L306 122M298 119L306 122L303 130"></path>
+      <path d="M150 184L180 168M172 165L180 168L177 176"></path>
+    </g>
+    <text x="42" y="54" fill="currentColor" fill-opacity="0.58" font-family="var(--font-mono)" font-size="11">COSTMAP_2D LAYER</text>
+    <text x="42" y="252" fill="var(--accent)" font-family="var(--font-mono)" font-size="11">ELEVATION CONTOURS</text>
+    <text x="316" y="252" fill="var(--signal)" font-family="var(--font-mono)" font-size="11">∇z SLOPE COST</text>
+  </svg>
+{{ else }}
+  <svg class="plate-diagram" viewBox="0 0 480 270" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-opacity="0.14" stroke-width="1">
+      <path d="M40 60H440M40 135H440M40 210H440M140 30V240M240 30V240M340 30V240"></path>
+    </g>
+    <circle cx="240" cy="135" r="46" stroke="var(--accent)" stroke-width="1.6"></circle>
+    <circle cx="240" cy="135" r="78" stroke="var(--accent)" stroke-opacity="0.4" stroke-dasharray="5 5"></circle>
+  </svg>
+{{ end }}
