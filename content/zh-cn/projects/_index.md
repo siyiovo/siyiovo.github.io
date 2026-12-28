@@ -1,5 +1,5 @@
 ---
 title: "项目"
-description: "Jinhua Deng 的机器人软件与开源项目归档：点云配准、激光雷达地面分割、OctoMap 地图转换与 ROS 导航代价地图插件。"
+description: "邓锦桦（Jinhua Deng）的三项代表机器人工程项目：GaliVINO 边缘连续时间 VIO、agx-retargeting 灵巧手重定向算法与 RoboMaster 醒狮战队导航重定位系统。"
 translationKey: projects
 ---

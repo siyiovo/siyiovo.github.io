@@ -13,25 +13,30 @@
   </a>
 
   <header class="project-detail__header">
+    <div class="plate-card__meta">
+      {{ with .Params.period }}<span class="mono-period" translate="no">{{ . }}</span>{{ end }}
+      {{ with .Params.role }}<span class="meta-role">{{ . }}</span>{{ end }}
+      {{ with .Params.status }}<span class="status-chip">{{ . }}</span>{{ end }}
+    </div>
     <h1>{{ .Title }}</h1>
     <p class="project-detail__intro">{{ .Description }}</p>
-    <ul class="mono-tags" aria-label="{{ if $isZh }}项目分类与技术{{ else }}Project category and technologies{{ end }}">
+    {{ with .Params.metrics }}
+      <ul class="metric-strip metric-strip--detail" aria-label="{{ if $isZh }}核心验证指标{{ else }}Verified metrics{{ end }}">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    {{ end }}
+    <ul class="mono-tags" aria-label="{{ if $isZh }}项目分类与技术关键词{{ else }}Project category and technologies{{ end }}">
       <li class="mono-tags__cat">{{ .Params.category }}</li>
-      {{ if .Params.placeholder }}
-        <li class="mono-tags__status">{{ if $isZh }}待补充{{ else }}Pending{{ end }}</li>
-      {{ end }}
       {{ range .Params.tags }}<li translate="no">{{ . }}</li>{{ end }}
     </ul>
   </header>
 
-  {{ if or .Params.image (not .Params.placeholder) }}
-    <figure class="project-detail__figure">
-      <div class="project-detail__plate">
-        {{ partial "project-visual.html" . }}
-      </div>
-      {{ with .Params.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
-    </figure>
-  {{ end }}
+  <figure class="project-detail__figure">
+    <div class="project-detail__plate">
+      {{ partial "project-visual.html" . }}
+    </div>
+    {{ with .Params.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
 
   <div class="project-detail__prose">
     {{ .Content }}

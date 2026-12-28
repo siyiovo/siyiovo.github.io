@@ -1,5 +1,5 @@
 ---
-title: "Jinhua Deng | SLAM Localization & Motion Control"
-description: "Robotics software engineering portfolio focused on SLAM localization, point-cloud processing, and motion control."
+title: "Jinhua Deng | State Estimation & SLAM Localization"
+description: "Robotics portfolio of Jinhua Deng covering continuous-time edge VIO, manifold hand retargeting, and RoboMaster LiDAR-inertial navigation."
 translationKey: home
 ---

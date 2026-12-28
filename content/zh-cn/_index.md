@@ -1,5 +1,5 @@
 ---
-title: "Jinhua Deng | 机器人定位与运动控制"
-description: "Jinhua Deng 的机器人软件工程作品集，关注 SLAM 定位、点云处理与运动控制。"
+title: "邓锦桦 (Jinhua Deng) | 状态估计与 SLAM 定位"
+description: "邓锦桦（Jinhua Deng）的机器人算法作品集，聚焦连续时间 VIO、灵巧手流形重定向与 RoboMaster 自动导航重定位。"
 translationKey: home
 ---

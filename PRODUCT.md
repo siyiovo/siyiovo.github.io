@@ -28,8 +28,8 @@ Visitors arrive from job applications, GitHub, technical communities, and direct
 
 - Chinese is the default language; English is available through a persistent language switch.
 - The site is static and does not use a dynamic backend, account system, or contact form service.
-- Confirmed personal facts are Jinhua Deng, GitHub user `siyiovo`, avatar source `https://github.com/siyiovo.png`, email `2540488682@qq.com`, target roles in SLAM localization and motion control, and project name `agx-retargeting`.
-- The SLAM project is an explicit example placeholder until the owner supplies its real name and evidence.
+- Confirmed personal facts are Jinhua Deng (邓锦桦), B.Eng. Mechatronics at Foshan University (2023–2027), GitHub user `siyiovo`, avatar source `https://github.com/siyiovo.png`, email `2540488682@qq.com`, target roles in state estimation and SLAM localization, internship at AgileX Robotics Shenzhen, and RoboMaster 2025 National 2nd / Guangdong 1st Prize with AwakeLion.
+- The portfolio centers on three core projects: `GaliVINO`, `agx-retargeting`, and `RoboMaster AwakeLion` (`rm-awakelion`).
 - A résumé link must be absent until the corresponding file exists.
 - The site must remain usable on mobile screens and with keyboard navigation.
 
@@ -39,9 +39,9 @@ Use Jinhua Deng as the visible name. Keep Chinese as the primary reading path. K
 
 ## Evidence on Hand
 
-- Public GitHub repositories: `pcl_registration_visualizer`, `pcd2octomap`, `linefit_ground_segmentation_with_details`, `gradient_cost_plugin`, and `manif`.
-- A project image from `pcl_registration_visualizer` is stored under `static/images/` with its source recorded in `README.md`.
-- No résumé file, education history, employment history, performance benchmark, or `agx-retargeting` technical description has been provided yet.
+- Three core projects aligned with the owner's résumé: `GaliVINO` (edge continuous-time VIO on `SGal(3)`), `agx-retargeting` (closed-source dexterous hand retargeting with ProxQP vs `wuji-retargeting` and KaRMA benchmarks), and `RoboMaster AwakeLion` (`KITTI_09` relocalization benchmark, RMUC 2025 awards, and official 2025 match visuals).
+- Companion public GitHub repositories linked from the About and RoboMaster pages: `pcl_registration_visualizer`, `pcd2octomap`, `linefit_ground_segmentation_with_details`, and `gradient_cost_plugin`.
+- Verified 2025 RoboMaster AwakeLion photos are stored under `static/images/` with sources recorded in `README.md`.
 
 ## Product Principles
 

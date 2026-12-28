@@ -1,6 +1,6 @@
 ---
 title: "About"
-description: "About Jinhua Deng: robotics software engineering focused on SLAM localization, LiDAR point-cloud processing, and motion control."
+description: "About Jinhua Deng: Mechatronics undergraduate at Foshan University and RoboMaster AwakeLion navigation lead focused on state estimation, SLAM localization, and manifold optimization."
 translationKey: about
 type: about
 ---

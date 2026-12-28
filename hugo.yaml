@@ -3,7 +3,7 @@ defaultContentLanguage: zh-cn
 defaultContentLanguageInSubdir: false
 disableDefaultLanguageRedirect: true
 hasCJKLanguage: true
-title: "Jinhua Deng | 机器人定位与运动控制"
+title: "邓锦桦 (Jinhua Deng) | 状态估计与 SLAM 定位"
 theme: hugo-profile
 enableRobotsTXT: true
 enableGitInfo: false
@@ -18,16 +18,16 @@ languages:
     locale: "zh-CN"
     weight: 1
     contentDir: content/zh-cn
-    title: "Jinhua Deng | 机器人定位与运动控制"
+    title: "邓锦桦 (Jinhua Deng) | 状态估计与 SLAM 定位"
   en:
     label: "English"
     locale: "en-US"
     weight: 2
     contentDir: content/en
-    title: "Jinhua Deng | SLAM Localization & Motion Control"
+    title: "Jinhua Deng | State Estimation & SLAM Localization"
 
 params:
-  description: "Jinhua Deng 的双语机器人作品集，关注 SLAM 定位、点云处理与运动控制。"
+  description: "邓锦桦（Jinhua Deng）的双语机器人算法作品集，聚焦连续时间 VIO、灵巧手流形重定向与 RoboMaster 激光-惯性自动导航。"
   author: "Jinhua Deng"
   favicon: "images/jinhua-deng.jpg"
   color:

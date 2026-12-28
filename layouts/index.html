@@ -8,9 +8,7 @@
 {{ $resume := cond $isZh "resume/jinhua-deng-zh.pdf" "resume/jinhua-deng-en.pdf" }}
 
 {{ $allProjects := (where .Site.RegularPages "Section" "projects").ByWeight }}
-{{ $publicProjects := where $allProjects "Params.placeholder" "!=" true }}
-{{ $leadProject := index $publicProjects 0 }}
-{{ $secondaryProjects := after 1 $publicProjects }}
+{{ $heroProject := .Site.GetPage "/projects/rm-awakelion" }}
 
 <section class="survey-hero" aria-labelledby="hero-title">
   <svg class="survey-hero__contours" viewBox="0 0 1120 460" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -41,21 +39,24 @@
 
   <div class="survey-hero__grid">
     <div class="survey-hero__copy">
-      <h1 id="hero-title" translate="no">Jinhua Deng</h1>
+      <h1 id="hero-title">
+        <span translate="no">Jinhua Deng</span>
+        {{ if $isZh }}<span class="hero-name-zh">邓锦桦</span>{{ end }}
+      </h1>
       <p class="survey-hero__lead">
         {{ if $isZh }}
-          机器人软件工程师，专注 <strong>SLAM 定位</strong>、<strong>激光雷达点云处理</strong> 与 <strong>运动控制</strong>，用可复现的开源工程验证感知与几何估计。
+          专注 <strong>状态估计</strong> 与 <strong>SLAM 定位算法</strong>，围绕连续时间李群滤波、边缘端低延迟 VIO、灵巧手流形优化与 RoboMaster 激光-惯性自动导航开展系统研发与实机验证。
         {{ else }}
-          Robotics software engineer focused on <strong>SLAM localization</strong>, <strong>LiDAR point-cloud processing</strong>, and <strong>motion control</strong>—building verifiable open-source systems.
+          Robotics engineer focused on <strong>state estimation</strong> and <strong>SLAM localization</strong>, building continuous-time Lie group VIO, dexterous hand manifold optimization, and RoboMaster LiDAR-inertial navigation systems.
         {{ end }}
       </p>
 
       <div class="survey-hero__actions">
         <a class="action-btn action-btn--primary" href="{{ $projectsURL }}">
-          <span>{{ if $isZh }}浏览项目{{ else }}Explore Projects{{ end }}</span>
+          <span>{{ if $isZh }}浏览三项核心项目{{ else }}Explore 3 Core Projects{{ end }}</span>
         </a>
         <a class="action-btn action-btn--outline" href="{{ $aboutURL }}">
-          <span>{{ if $isZh }}了解关于{{ else }}Read About{{ end }}</span>
+          <span>{{ if $isZh }}关于与履历{{ else }}About &amp; Profile{{ end }}</span>
         </a>
         {{ if fileExists (printf "static/%s" $resume) }}
           <a class="text-action" href="{{ $resume | relURL }}" download>{{ if $isZh }}下载简历 PDF{{ else }}Résumé PDF{{ end }}</a>
@@ -63,16 +64,16 @@
       </div>
 
       <ul class="stack-strip" aria-label="{{ if $isZh }}核心技术关键词{{ else }}Core technical keywords{{ end }}">
-        <li translate="no">C++ / Python</li>
-        <li translate="no">ROS</li>
-        <li translate="no">PCL</li>
-        <li translate="no">OctoMap</li>
-        <li>{{ if $isZh }}状态估计{{ else }}State Estimation{{ end }}</li>
-        <li>{{ if $isZh }}李群与优化{{ else }}Lie Theory &amp; Optimization{{ end }}</li>
+        <li translate="no">C/C++ · Python</li>
+        <li translate="no">SGal(3) / SE(3)</li>
+        <li translate="no">Eigen · GTSAM · Manif</li>
+        <li translate="no">Pinocchio · ProxQP</li>
+        <li translate="no">ROS2 · Linux IPC</li>
+        <li translate="no">RK3588 · SG2002</li>
       </ul>
     </div>
 
-    {{ with $leadProject }}
+    {{ with $heroProject }}
       <div class="hero-plate">
         <a class="hero-plate__frame" href="{{ .RelPermalink }}" aria-label="{{ if $isZh }}查看项目：{{ else }}Open project: {{ end }}{{ .Title }}">
           <div class="hero-plate__media">
@@ -84,10 +85,10 @@
           </div>
           <div class="hero-plate__bar">
             <div class="hero-plate__caption">
-              <strong translate="no">{{ .Title }}</strong>
-              <span>{{ .Params.category }}</span>
+              <strong>{{ if $isZh }}醒狮战队 2025 赛季哨兵实拍{{ else }}AwakeLion 2025 Sentry in Arena{{ end }}</strong>
+              <span>{{ if $isZh }}RoboMaster 2025 全国二等奖 · ROS2 导航重定位{{ else }}RoboMaster 2025 National 2nd · ROS2 SLAM{{ end }}</span>
             </div>
-            <span class="hero-plate__tags" translate="no">{{ delimit .Params.tags " / " }}</span>
+            <span class="hero-plate__tags" translate="no">RMUC 2025</span>
           </div>
         </a>
       </div>
@@ -97,25 +98,44 @@
 
 <section class="home-section" aria-labelledby="home-projects-title">
   <div class="section-bar">
-    <h2 id="home-projects-title">{{ if $isZh }}代表开源项目{{ else }}Selected Projects{{ end }}</h2>
-    <a class="text-action" href="{{ $projectsURL }}">{{ if $isZh }}查看全部项目{{ else }}View all projects{{ end }}</a>
+    <h2 id="home-projects-title">{{ if $isZh }}核心项目{{ else }}Selected Projects{{ end }}</h2>
+    <a class="text-action" href="{{ $projectsURL }}">{{ if $isZh }}展开详细说明{{ else }}Inspect all details{{ end }}</a>
   </div>
 
   <ul class="plate-grid plate-grid--three">
-    {{ range $secondaryProjects }}
+    {{ range $allProjects }}
       <li class="plate-card">
         <a class="plate-card__media" href="{{ .RelPermalink }}" aria-label="{{ if $isZh }}查看{{ else }}Inspect{{ end }} {{ .Title }}">
-          {{ partial "project-visual.html" . }}
+          {{ if eq .Params.translationKey "rm-awakelion" }}
+            <img
+              src="{{ "images/rm-awakelion-2025-finals.jpg" | relURL }}"
+              alt="{{ if $isZh }}RoboMaster 2025 全国赛佛山大学醒狮战队研发代表阵容{{ else }}Foshan University AwakeLion R&D lineup at RoboMaster 2025 National Finals{{ end }}"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+          {{ else }}
+            {{ partial "project-visual.html" . }}
+          {{ end }}
         </a>
         <div class="plate-card__body">
+          <div class="plate-card__meta">
+            <span class="mono-period" translate="no">{{ .Params.period }}</span>
+            {{ with .Params.status }}<span class="status-chip">{{ . }}</span>{{ end }}
+          </div>
           <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           <p class="plate-card__desc">{{ .Description }}</p>
-          <ul class="mono-tags" aria-label="{{ if $isZh }}项目分类与技术标签{{ else }}Category and technologies{{ end }}">
+          {{ with .Params.metrics }}
+            <ul class="metric-strip" aria-label="{{ if $isZh }}关键指标{{ else }}Key metrics{{ end }}">
+              {{ range first 2 . }}<li>{{ . }}</li>{{ end }}
+            </ul>
+          {{ end }}
+          <ul class="mono-tags" aria-label="{{ if $isZh }}项目分类与技术关键词{{ else }}Category and technologies{{ end }}">
             <li class="mono-tags__cat">{{ .Params.category }}</li>
-            {{ range .Params.tags }}<li translate="no">{{ . }}</li>{{ end }}
+            {{ range first 3 .Params.tags }}<li translate="no">{{ . }}</li>{{ end }}
           </ul>
           <div class="plate-card__links">
-            <a class="inline-link" href="{{ .RelPermalink }}">{{ if $isZh }}阅读说明{{ else }}Project notes{{ end }}</a>
+            <a class="inline-link" href="{{ .RelPermalink }}">{{ if $isZh }}阅读技术说明{{ else }}Technical notes{{ end }}</a>
             {{ with .Params.source }}
               <a class="inline-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
             {{ end }}
@@ -128,38 +148,38 @@
 
 <section class="home-section" aria-labelledby="home-about-title">
   <div class="section-bar">
-    <h2 id="home-about-title">{{ if $isZh }}关于与技术方向{{ else }}About &amp; Engineering Focus{{ end }}</h2>
+    <h2 id="home-about-title">{{ if $isZh }}关于与能力概览{{ else }}Profile &amp; Capabilities{{ end }}</h2>
     <a class="text-action" href="{{ $aboutURL }}">{{ if $isZh }}进入完整关于页{{ else }}Open full About{{ end }}</a>
   </div>
 
   <div class="pillar-grid">
     <div class="pillar-col">
-      <h3>{{ if $isZh }}工程栈{{ else }}Technical Stack{{ end }}</h3>
+      <h3>{{ if $isZh }}工具与部署平台{{ else }}Libraries &amp; Hardware{{ end }}</h3>
       <ul>
-        <li><span translate="no">C++ / Python</span>{{ if $isZh }} 机器人算法与工具开发{{ else }} for robotics algorithms and tooling{{ end }}</li>
-        <li><span translate="no">ROS / costmap_2d</span>{{ if $isZh }} 导航与系统集成{{ else }} navigation and system integration{{ end }}</li>
-        <li><span translate="no">PCL / OctoMap</span>{{ if $isZh }} 点云配准、分割与三维体素建图{{ else }} registration, segmentation, and 3D mapping{{ end }}</li>
-        <li><span translate="no">manif</span>{{ if $isZh }} 与李群/数值优化基础{{ else }} &amp; Lie theory for state estimation{{ end }}</li>
+        <li><span translate="no">C/C++ · Python</span>{{ if $isZh }} 实时算法实现与 Linux POSIX 共享内存 IPC{{ else }} real-time algorithms and Linux POSIX shared-memory IPC{{ end }}</li>
+        <li><span translate="no">Eigen · GTSAM · Manif</span>{{ if $isZh }} 矩阵李群与稀疏非线性优化{{ else }} Lie groups and sparse nonlinear optimization{{ end }}</li>
+        <li><span translate="no">Pinocchio · ProxQP</span>{{ if $isZh }} 多体运动学与有界二次规划求解{{ else }} rigid-body kinematics and bounded QP solving{{ end }}</li>
+        <li><span translate="no">RK3588 · SG2002 · Orin</span>{{ if $isZh }} 端侧部署、PCL / OpenCV 与 ROS2 集成{{ else }} edge deployment, PCL / OpenCV, and ROS2 integration{{ end }}</li>
       </ul>
     </div>
 
     <div class="pillar-col">
-      <h3>{{ if $isZh }}研究与实践方向{{ else }}Focus Areas{{ end }}</h3>
+      <h3>{{ if $isZh }}核心研究与实践{{ else }}Engineering Focus{{ end }}</h3>
       <ul>
-        <li>{{ if $isZh }}激光雷达 SLAM 定位与状态估计{{ else }}LiDAR SLAM localization &amp; state estimation{{ end }}</li>
-        <li>{{ if $isZh }}点云配准可视化与地面分割算法拆解{{ else }}Point-cloud registration &amp; ground segmentation{{ end }}</li>
-        <li>{{ if $isZh }}面向地形坡度的导航代价地图建模{{ else }}Terrain-gradient navigation costmap layers{{ end }}</li>
-        <li>{{ if $isZh }}机器人运动控制与动作重定向工程{{ else }}Robot motion control &amp; retargeting pipelines{{ end }}</li>
+        <li>{{ if $isZh }}特殊伽利略群 SGal(3) 连续时间状态估计与高斯过程先验{{ else }}Continuous-time state estimation on SGal(3) with GP priors{{ end }}</li>
+        <li>{{ if $isZh }}舒尔补解耦滤波后端与受限端侧低延迟 VIO 系统{{ else }}Schur-complement decoupled filtering for edge low-latency VIO{{ end }}</li>
+        <li>{{ if $isZh }}灵巧手流形非线性优化、OU 运动先验与速度解析消元{{ else }}Manifold dexterous hand retargeting with OU priors &amp; velocity elimination{{ end }}</li>
+        <li>{{ if $isZh }}极端外点率 3D 点云全局重定位与过洞退化场景抑制{{ else }}Extreme-outlier 3D global relocalization and degeneracy-robust registration{{ end }}</li>
       </ul>
     </div>
 
     <div class="pillar-col">
-      <h3>{{ if $isZh }}开源与联系{{ else }}Open Source &amp; Contact{{ end }}</h3>
+      <h3>{{ if $isZh }}背景、荣誉与联系{{ else }}Background &amp; Contact{{ end }}</h3>
       <p class="pillar-col__note">
         {{ if $isZh }}
-          欢迎就 SLAM 定位、点云处理、运动控制项目或岗位机会交流，所有已验证项目均直接关联公开仓库。
+          佛山大学机械电子工程本科（2023–2027），曾任 RoboMaster 醒狮战队导航算法负责人（2025 全国二等奖 / 广东省一等奖）并于松灵科技深圳分公司从事端侧 VIO 与灵巧手算法实习。欢迎就状态估计与 SLAM 定位岗位交流。
         {{ else }}
-          Open to discussions on SLAM localization, point clouds, motion control, and robotics roles. Every verified project links directly to public code.
+          Mechatronics undergraduate at Foshan University (2023–2027), former RoboMaster AwakeLion Navigation Lead (2025 National 2nd / Guangdong 1st Prize), and former algorithm intern at AgileX Robotics Shenzhen. Open to state estimation and SLAM roles.
         {{ end }}
       </p>
       <div class="pillar-col__actions">

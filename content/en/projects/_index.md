@@ -1,5 +1,5 @@
 ---
 title: "Projects"
-description: "Robotics software projects and open-source repositories by Jinhua Deng: point-cloud registration, LiDAR ground segmentation, OctoMap conversion, and ROS costmap plugins."
+description: "Three core robotics engineering projects by Jinhua Deng: GaliVINO continuous-time edge VIO, agx-retargeting dexterous hand optimization, and RoboMaster AwakeLion navigation."
 translationKey: projects
 ---

@@ -25,9 +25,12 @@ hugo --gc --minify --baseURL "https://siyiovo.github.io/"
 - Add project media under `static/images/` and reference it with `/images/<file>`.
 - Add `static/resume/jinhua-deng-zh.pdf` and `static/resume/jinhua-deng-en.pdf` when the résumés are ready. The links appear automatically when the files exist.
 
-## Public project sources
+## Media & Project Sources
 
-The registration visualizer image is sourced from `siyiovo/pcl_registration_visualizer` at `static/images/pcl-registration-visualization.png`. Its repository credit appears in the footer. The GitHub avatar at `static/images/jinhua-deng.jpg` is sourced from `https://github.com/siyiovo.png`.
+- `static/images/rm-awakelion-2025-sentry.jpg`: RoboMaster 2025 Fujian Match 55 frame featuring Foshan University AwakeLion's 2025 No. 7 sentry robot (`BV1cfX8Y8Eiz` on Bilibili).
+- `static/images/rm-awakelion-2025-finals.jpg`: RoboMaster 2025 National Finals Match 39 official lineup frame featuring Foshan University AwakeLion (`BV1ojhEzGEH6` on Bilibili).
+- `static/images/jinhua-deng.jpg`: GitHub avatar sourced from `https://github.com/siyiovo.png`.
+- Technical schematics for `GaliVINO` and `agx-retargeting` are authored inline SVGs in `layouts/partials/project-visual.html`.
 
 Typography uses self-hosted Archivo (`static/fonts/archivo-latin-variable.woff2`), Public Sans (`static/fonts/public-sans-latin.woff2`), and JetBrains Mono (`static/fonts/jetbrains-mono-latin.woff2`), with license files in `static/fonts/`. Interface icons and project technical schematics are authored inline SVGs.
 

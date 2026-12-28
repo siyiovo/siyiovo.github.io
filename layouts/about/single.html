@@ -15,29 +15,29 @@
       </div>
       <div class="portrait-meta">
         <span translate="no">@siyiovo</span>
-        <span>{{ if $isZh }}SLAM / 运动控制{{ else }}SLAM / Control{{ end }}</span>
+        <span>{{ if $isZh }}状态估计 / SLAM{{ else }}SLAM / Estimation{{ end }}</span>
       </div>
     </div>
 
     <div class="about-hero__copy">
-      <h1 id="about-page-title">{{ if $isZh }}关于 Jinhua Deng{{ else }}About Jinhua Deng{{ end }}</h1>
+      <h1 id="about-page-title">{{ if $isZh }}关于邓锦桦 (Jinhua Deng){{ else }}About Jinhua Deng{{ end }}</h1>
       <p class="page-lead">
         {{ if $isZh }}
-          我是 <strong>Jinhua Deng</strong>，专注 <strong>SLAM 定位</strong>、<strong>激光雷达点云处理</strong> 与 <strong>机器人运动控制</strong> 的软件工程师。
+          佛山大学机械电子工程专业本科生（2023–2027），求职方向为 <strong>状态估计 / SLAM 定位算法工程师</strong>。
         {{ else }}
-          I am <strong>Jinhua Deng</strong>, a robotics software engineer working on <strong>SLAM localization</strong>, <strong>LiDAR point-cloud processing</strong>, and <strong>motion control</strong>.
+          Mechatronics undergraduate at Foshan University (2023–2027), targeting <strong>State Estimation and SLAM Localization Engineer</strong> roles.
         {{ end }}
       </p>
       <p class="about-body">
         {{ if $isZh }}
-          我习惯把复杂的机器人问题拆解为可独立验证的工程模块：从点云配准迭代过程的可视化调试、激光雷达地面分割的几何推导，到 OctoMap 三维体素地图构建与基于地形梯度的 ROS 导航代价地图插件。相比泛泛的介绍，我希望通过公开仓库、清晰注释与可运行的工具直接呈现工程能力。
+          长期围绕矩阵李群状态估计、连续时间视觉惯性里程计、灵巧手流形非线性优化与激光-惯性自动导航开展系统研发。曾任佛山大学 RoboMaster 醒狮战队导航算法负责人，带队完成高外点率 3D 重定位与过洞退化抑制并获 2025 赛季全国二等奖；实习期间参与 RK3588 端侧 Ego-Centric 手部定位 VIO 与多构型灵巧手实时重定向算法开发。日常使用 Zotero 与 Obsidian 维护 SLAM 顶会精读与系统设计笔记，通过 CET-6（520+），流畅阅读 T-RO 与 RA-L 论文。
         {{ else }}
-          I break robotics problems down into independently verifiable software modules—from visual debugging tools for iterative point-cloud registration and geometric analysis of LiDAR ground segmentation, to OctoMap 3D occupancy conversion and terrain-gradient ROS costmap layers. Rather than broad claims, this portfolio centers on public repositories, reproducible notes, and runnable tooling.
+          My work spans Lie-group state estimation, continuous-time visual-inertial odometry, manifold optimization for dexterous hands, and LiDAR-inertial autonomous navigation. As Navigation Algorithm Lead for Foshan University's RoboMaster AwakeLion team, I built the extreme-outlier 3D relocalization and ROS2 navigation pipeline (2025 National 2nd Prize). During my internship at AgileX Robotics Shenzhen, I worked on RK3588 ego-centric hand-tracking VIO and real-time manifold retargeting for dexterous hands. I maintain a Zotero + Obsidian research vault covering T-RO and RA-L literature (CET-6 520+).
         {{ end }}
       </p>
 
       <div class="about-hero__actions">
-        <a class="action-btn action-btn--primary" href="{{ $projectsURL }}">{{ if $isZh }}查看项目归档{{ else }}Browse Projects{{ end }}</a>
+        <a class="action-btn action-btn--primary" href="{{ $projectsURL }}">{{ if $isZh }}查看三项核心项目{{ else }}Browse 3 Core Projects{{ end }}</a>
         <a class="action-btn action-btn--outline" href="https://github.com/siyiovo" target="_blank" rel="noopener noreferrer">GitHub</a>
         {{ if fileExists (printf "static/%s" $resume) }}
           <a class="action-btn action-btn--outline" href="{{ $resume | relURL }}" download>{{ if $isZh }}下载简历 PDF{{ else }}Download Résumé{{ end }}</a>
@@ -47,41 +47,107 @@
   </div>
 </section>
 
+<section class="about-block" aria-labelledby="experience-title">
+  <div class="section-bar">
+    <h2 id="experience-title">{{ if $isZh }}经历与竞赛荣誉{{ else }}Experience, Education &amp; Awards{{ end }}</h2>
+  </div>
+
+  <div class="timeline-grid">
+    <div class="timeline-col">
+      <h3>{{ if $isZh }}教育与实习经历{{ else }}Education &amp; Internship{{ end }}</h3>
+      <ul class="timeline-list">
+        <li>
+          <div class="timeline-list__head">
+            <strong>{{ if $isZh }}东莞松灵科技有限公司深圳分公司{{ else }}AgileX Robotics (Shenzhen){{ end }}</strong>
+            <span class="mono-period" translate="no">2026.07–2026.11</span>
+          </div>
+          <p class="timeline-list__role">{{ if $isZh }}算法开发实习生{{ else }}Algorithm Development Intern{{ end }}</p>
+          <p class="timeline-list__desc">
+            {{ if $isZh }}
+              参与 RK3588 端侧 Ego-Centric 手部定位 VIO（SchurVINS 轻量化舒尔补滤波与共享内存 IPC）及 WebXR 到 Revo2 / Wuji 灵巧手的流形非线性优化 Retargeting 算法开发。
+            {{ else }}
+              Developed lightweight RK3588 ego-centric hand-tracking VIO (Schur-complement ESKF and shared-memory IPC) and manifold nonlinear optimization retargeting for Revo2 and Wuji dexterous hands.
+            {{ end }}
+          </p>
+        </li>
+        <li>
+          <div class="timeline-list__head">
+            <strong>{{ if $isZh }}佛山大学 · 机械电子工程（本科）{{ else }}Foshan University · B.Eng. Mechatronics{{ end }}</strong>
+            <span class="mono-period" translate="no">2023.09–2027.06</span>
+          </div>
+          <p class="timeline-list__role">{{ if $isZh }}RoboMaster 醒狮战队算法组核心成员 / 导航算法负责人{{ else }}RoboMaster AwakeLion Team · Navigation Algorithm Lead{{ end }}</p>
+          <p class="timeline-list__desc">
+            {{ if $isZh }}
+              主导激光-惯性自动导航与高外点率 3D 点云全局重定位研发；通过 CET-4、CET-6（520+），具备流畅阅读 T-RO / RA-L 论文及英文技术文档能力。
+            {{ else }}
+              Led LiDAR-inertial autonomous navigation and extreme-outlier 3D point-cloud global relocalization. Passed CET-4 and CET-6 (520+) with fluent T-RO and RA-L paper reading capability.
+            {{ end }}
+          </p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="timeline-col">
+      <h3>{{ if $isZh }}获奖情况与配套开源{{ else }}Awards &amp; Supporting Open Source{{ end }}</h3>
+      <ul class="award-list">
+        <li>
+          <span class="mono-period" translate="no">2025</span>
+          <span>{{ if $isZh }}全国大学生机器人大赛 RoboMaster 超级对抗赛 <strong>国家二等奖</strong>{{ else }}RoboMaster 2025 University Championship — <strong>National Second Prize</strong>{{ end }}</span>
+        </li>
+        <li>
+          <span class="mono-period" translate="no">2025</span>
+          <span>{{ if $isZh }}全国大学生机器人大赛 RoboMaster 区域赛（南部赛区）<strong>广东省一等奖</strong>{{ else }}RoboMaster 2025 Southern Regional — <strong>Guangdong First Prize</strong>{{ end }}</span>
+        </li>
+        <li>
+          <span class="mono-period" translate="no">2024</span>
+          <span>{{ if $isZh }}全国大学生机器人大赛 RoboMaster 超级对抗赛 <strong>国家三等奖</strong>{{ else }}RoboMaster 2024 University Championship — <strong>National Third Prize</strong>{{ end }}</span>
+        </li>
+      </ul>
+
+      <h4 class="sub-heading">{{ if $isZh }}配套公开工具仓库{{ else }}Companion Public Utilities{{ end }}</h4>
+      <ul class="repo-links">
+        <li><a class="inline-link" href="https://github.com/siyiovo/pcl_registration_visualizer" target="_blank" rel="noopener noreferrer" translate="no">pcl_registration_visualizer</a></li>
+        <li><a class="inline-link" href="https://github.com/siyiovo/pcd2octomap" target="_blank" rel="noopener noreferrer" translate="no">pcd2octomap</a></li>
+        <li><a class="inline-link" href="https://github.com/siyiovo/linefit_ground_segmentation_with_details" target="_blank" rel="noopener noreferrer" translate="no">linefit_ground_segmentation_with_details</a></li>
+        <li><a class="inline-link" href="https://github.com/siyiovo/gradient_cost_plugin" target="_blank" rel="noopener noreferrer" translate="no">gradient_cost_plugin</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="about-block" aria-labelledby="capabilities-title">
   <div class="section-bar">
-    <h2 id="capabilities-title">{{ if $isZh }}技术能力与关注领域{{ else }}Capabilities &amp; Focus{{ end }}</h2>
+    <h2 id="capabilities-title">{{ if $isZh }}专业技能与工程方向{{ else }}Technical Capabilities{{ end }}</h2>
   </div>
 
   <div class="pillar-grid">
     <div class="pillar-col">
-      <h3>{{ if $isZh }}核心技术栈{{ else }}Technical Stack{{ end }}</h3>
+      <h3>{{ if $isZh }}编程语言与系统{{ else }}Languages &amp; Systems{{ end }}</h3>
       <ul>
-        <li><span translate="no">C++ / Python</span>{{ if $isZh }} 核心算法实现与工程脚本{{ else }} core algorithms and engineering scripts{{ end }}</li>
-        <li><span translate="no">ROS / costmap_2d</span>{{ if $isZh }} 导航栈插件与节点开发{{ else }} navigation plugins and node pipelines{{ end }}</li>
-        <li><span translate="no">PCL / Eigen</span>{{ if $isZh }} 点云配准（ICP）、滤波与可视化{{ else }} point-cloud registration (ICP) and visualization{{ end }}</li>
-        <li><span translate="no">OctoMap</span>{{ if $isZh }} 三维八叉树体素地图转换（.bt / .ot）{{ else }} 3D octree map representation (.bt / .ot){{ end }}</li>
-        <li><span translate="no">manif</span>{{ if $isZh }} 李群李代数与状态估计数学基础{{ else }} Lie groups and manifold state estimation{{ end }}</li>
+        <li><span translate="no">C/C++ · Python</span>{{ if $isZh }} 实时定位、优化求解与工具链开发{{ else }} real-time localization, optimization, and tooling{{ end }}</li>
+        <li><span translate="no">Linux POSIX IPC</span>{{ if $isZh }} 弱内存序共享内存跨进程通信框架{{ else }} weak memory-order shared-memory IPC framework{{ end }}</li>
+        <li><span translate="no">Intel NUC · Jetson Orin Nano</span>{{ if $isZh }} 机器人上位机与实时导航部署{{ else }} onboard robotics compute and real-time navigation{{ end }}</li>
+        <li><span translate="no">RK3588 · SG200X</span>{{ if $isZh }} 端侧异构算力调度与硬件零拷贝通路{{ else }} edge heterogeneous compute and zero-copy pipelines{{ end }}</li>
       </ul>
     </div>
 
     <div class="pillar-col">
-      <h3>{{ if $isZh }}研究与工程方向{{ else }}Engineering Focus{{ end }}</h3>
+      <h3>{{ if $isZh }}数学与状态估计{{ else }}Math &amp; State Estimation{{ end }}</h3>
       <ul>
-        <li>{{ if $isZh }}激光雷达 SLAM 前端配准与状态估计{{ else }}LiDAR SLAM front-end registration &amp; localization{{ end }}</li>
-        <li>{{ if $isZh }}三维点云地面分割与障碍物几何建模{{ else }}3D LiDAR ground segmentation &amp; geometric modeling{{ end }}</li>
-        <li>{{ if $isZh }}面向复杂地形的导航代价地图层设计{{ else }}Terrain-aware navigation costmap layer design{{ end }}</li>
-        <li>{{ if $isZh }}机器人运动控制与动作重定向（agx-retargeting）{{ else }}Motion control &amp; retargeting systems (agx-retargeting){{ end }}</li>
-        <li>{{ if $isZh }}算法可视化调试工具与工程可复现性{{ else }}Interactive algorithm visualization &amp; reproducibility{{ end }}</li>
+        <li>{{ if $isZh }}<span>矩阵李群</span>（SO(3)、SE(3)、SGal(3)）与解析雅可比推导{{ else }}<span>Matrix Lie groups</span> (SO(3), SE(3), SGal(3)) and analytical Jacobians{{ end }}</li>
+        <li>{{ if $isZh }}<span>连续时间状态估计</span>：高斯过程先验（WNOJ / WNOA / OU）{{ else }}<span>Continuous-time estimation</span> with WNOJ, WNOA, and OU priors{{ end }}</li>
+        <li>{{ if $isZh }}<span>滤波与优化</span>：舒尔补解耦 ESKF、阻尼高斯-牛顿、有界 QP{{ else }}<span>Filtering &amp; optimization</span>: Schur ESKF, damped Gauss-Newton, bounded QP{{ end }}</li>
+        <li>{{ if $isZh }}<span>稳健配准</span>：q-method、最大团与 PROSAC 极端外点率重定位{{ else }}<span>Robust registration</span>: q-method, max-clique, and PROSAC under high outliers{{ end }}</li>
       </ul>
     </div>
 
     <div class="pillar-col">
-      <h3>{{ if $isZh }}开源与工程原则{{ else }}Open Source &amp; Principles{{ end }}</h3>
+      <h3>{{ if $isZh }}算法库、中间件与科研工作流{{ else }}Libraries, Middleware &amp; Workflow{{ end }}</h3>
       <ul>
-        <li>{{ if $isZh }}每个公开项目均直连代码仓库与实现说明{{ else }}Every published project links directly to source code{{ end }}</li>
-        <li>{{ if $isZh }}将问题定义、方法拆解与参数配置写清写透{{ else }}Clear framing of problem, method, and configuration{{ end }}</li>
-        <li>{{ if $isZh }}未公开或整理中的工作如实标注当前状态{{ else }}Honest status labels for work still in preparation{{ end }}</li>
-        <li>{{ if $isZh }}持续维护中英双语个人作品与技术记录{{ else }}Maintained natively in both Chinese and English{{ end }}</li>
+        <li><span translate="no">Eigen · PCL · OpenCV</span>{{ if $isZh }} 线性代数、三维点云与视觉前端处理{{ else }} linear algebra, 3D point clouds, and visual front-ends{{ end }}</li>
+        <li><span translate="no">GTSAM · Manif · Pinocchio · ProxQP</span>{{ if $isZh }} 因子图、李群微积分与多体优化{{ else }} factor graphs, Lie calculus, and rigid-body QP{{ end }}</li>
+        <li><span translate="no">ROS / ROS2 · Intel DPDK</span>{{ if $isZh }} 机器人通信中间件与高速数据通路{{ else }} robotics middleware and low-latency data paths{{ end }}</li>
+        <li><span translate="no">Zotero + Obsidian</span>{{ if $isZh }} 结合 Agent 维护 SLAM 论文精读与架构知识库{{ else }} Agent-assisted SLAM paper reading and architecture vault{{ end }}</li>
       </ul>
     </div>
   </div>
@@ -93,9 +159,9 @@
       <h2 id="contact-band-title">{{ if $isZh }}联系交流{{ else }}Get in Touch{{ end }}</h2>
       <p>
         {{ if $isZh }}
-          如果你对我的 SLAM 定位、点云感知、运动控制项目感兴趣，或有相关研发岗位与合作机会，欢迎随时来信。
+          如果你正在招聘状态估计、SLAM 定位或机器人算法岗位，或希望交流 GaliVINO、灵巧手重定向与点云重定位相关问题，欢迎随时来信。
         {{ else }}
-          If you are hiring for SLAM localization, perception, or motion-control roles—or want to discuss any repository—feel free to reach out directly.
+          If you are hiring for state estimation, SLAM localization, or robotics algorithm roles—or want to discuss GaliVINO, hand retargeting, or point-cloud relocalization—feel free to reach out.
         {{ end }}
       </p>
     </div>
